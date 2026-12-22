@@ -1,0 +1,26 @@
+# Environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Keep research drafts, raw/generated data, books, papers, and PDFs strictly local
+Books/
+Papers/
+Data/
+Notes/
+*.pdf
+*.tex
+*.docx
+Results/provenance.json
+
+# Ignore unembedded figures; allow only PNGs explicitly embedded in README.md
+Results/figures/*.png
+!Results/figures/fig0_pipeline_diagram.png
+!Results/figures/fig1_stage_c_validation.png
+!Results/figures/fig3_entropy_vs_ply.png
+!Results/figures/fig6_stockfish_entropy.png
+!Results/figures/fig7_equal_n_rating_gradient.png
