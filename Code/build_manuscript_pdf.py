@@ -179,14 +179,16 @@ def main() -> None:
     html_body = md_renderer(md_text)
     html_body = _strip_math_delimiters(html_body)
 
-    # Replace image tags with Story-compatible relative/absolute paths
+    # Replace image tags with Story-compatible archive-relative filenames
+    fig_dir = (ROOT / "Results" / "figures").resolve()
+
     def _fix_img(match: re.Match) -> str:
         alt = match.group(1)
         src = match.group(2)
         p = (ROOT / src).resolve() if not Path(src).is_absolute() else Path(src)
         if not p.exists():
             return f"<p><i>[Missing figure: {src}]</i></p>"
-        return f"<img src='{p.as_posix()}' alt='{alt}' style='width:100%;' />"
+        return f"<p style='text-align:center;'><img src='{p.name}' alt='{alt}' style='width:96%;' /></p>"
 
     html_body = re.sub(r"<img src=\"([^\"]+)\" alt=\"([^\"]*)\"[^>]*>", lambda m: _fix_img(type('M', (), {'group': lambda self, i: m.group(2) if i==1 else m.group(1)})()), html_body)
     html_body = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: _fix_img(m), html_body)
@@ -195,13 +197,10 @@ def main() -> None:
     css = _build_css()
 
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    doc = fitz.open()
-
-    def _page_rect(page_num: int) -> fitz.Rect:
-        return fitz.Rect(0, 0, 612, 792)
 
     content_rect = fitz.Rect(52, 54, 560, 736)
-    story = fitz.Story(html=full_html, user_css=css)
+    archive = fitz.Archive(str(fig_dir))
+    story = fitz.Story(html=full_html, user_css=css, archive=archive)
     writer = fitz.DocumentWriter(str(OUT_PDF))
     def _story_rectfn(rect_num: int, filled: bool):
         mediabox = fitz.Rect(0, 0, 612, 792)

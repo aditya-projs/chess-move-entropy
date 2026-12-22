@@ -104,3 +104,19 @@ def test_stockfish_eval_helpers_and_data_gates():
     assert sf_sum["stockfish_cloud_eval"]["cloud_eval_hits"] >= 100
 
 
+def test_manuscript_pdf_embeds_all_figures():
+    from pathlib import Path
+    import fitz
+
+    root = Path(__file__).resolve().parent.parent.parent
+    pdf_path = root / "Results" / "manuscript.pdf"
+    assert pdf_path.exists()
+    doc = fitz.open(str(pdf_path))
+    assert len(doc) >= 9
+    total_imgs = sum(len(p.get_images(full=True)) for p in doc)
+    assert total_imgs == 12
+    full_txt = "\n".join(p.get_text() for p in doc)
+    assert "Missing figure" not in full_txt
+
+
+
