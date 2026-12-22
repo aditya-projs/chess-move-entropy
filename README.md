@@ -13,7 +13,7 @@ A reproducible Python pipeline measuring how the discrete Shannon entropy (in bi
 - `Code/stockfish_and_external_checks.py` — Lichess Stockfish Cloud Eval (`multiPv=5`) analysis on recurring FENs and independent out-of-sample `2023-01` archive + embedded PGN `[%eval]` check.
 - `Code/make_figures.py` — Generates diagnostic and empirical figures.
 - `Code/build_manuscript_pdf.py` — Compiles the local manuscript PDF (not tracked in this repository).
-- `Code/tests/test_entropy.py` — `pytest` unit and regression suite (8 tests).
+- `Code/tests/test_entropy.py` — `pytest` unit and regression suite (9 tests).
 
 ## Verified Key Findings
 
