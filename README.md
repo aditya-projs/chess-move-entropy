@@ -10,11 +10,11 @@ A reproducible Python pipeline measuring how the discrete Shannon entropy (in bi
 - `Code/validate_estimators.py` — Synthetic benchmark across Uniform, Zipf ($s=1.15$), Peaked, and Chess-like Heavy-Tail distributions.
 - `Code/stage_c_extended_validation.py` — Extended estimator validation and interval-coverage checks.
 - `Code/stream_lichess_entropy.py` — Streams opening windows from monthly Lichess standard rated archives (Rapid & Blitz only; 30-second clock filter; $N \ge 50$ minimum cell count).
-- `Code/stress_tests_entropy.py` — Equal-$N$ subsampling, estimator sensitivity, Blitz vs. Rapid, cross-month consistency, and exact-position sparsity checks.
+- `Code/stress_tests_entropy.py` — Equal-sample ($N$) subsampling, estimator sensitivity, Blitz vs. Rapid, cross-month consistency, and exact-position sparsity checks.
 - `Code/stage_e_rigorous_stats.py` — Cluster bootstraps, linear mixed models, and false-discovery-rate control.
 - `Code/restream_microdata_analysis.py` — Microdata checks for rating schemes, game-level cluster bootstrap, and month-level diagnostics.
 - `Code/stockfish_and_external_checks.py` — Lichess Stockfish Cloud Eval (`multiPv=5`) analysis on recurring positions and independent `2023-01` archive + embedded `[%eval]` check.
-- `Code/round2_equal_n_fen.py` — Equal-$N$ without-replacement exact-position subsampling ($N=100$, $N=50$) and $H$ vs. $N$ bias analysis.
+- `Code/round2_equal_n_fen.py` — Equal-sample ($N$) without-replacement exact-position subsampling ($N=100$, $N=50$) and $H$ vs. $N$ bias analysis.
 - `Code/round2_split_sample_and_stats.py` — Split-sample and leave-one-month-out opening-popularity controls, plus paired estimator differences.
 - `Code/round2_microdata_checks.py` — Late-ply sensitivity, board-feature decomposition, permutation-tested mutual information, pre/post-move evaluation, month-level CIs, and sampling checks.
 - `Code/make_figures.py` — Generates diagnostic and empirical figures (200 dpi).
@@ -32,13 +32,13 @@ A reproducible Python pipeline measuring how the discrete Shannon entropy (in bi
 
    ![Entropy vs Ply](Results/figures/fig3_entropy_vs_ply.png)
 
-3. **Equal-$N$ Rating Gradient & Stress Tests (`Code/round2_equal_n_fen.py`, `Code/stress_tests_entropy.py`):**
-   Under equal-$N$ without-replacement subsampling ($N = 100$, `79` surviving exact positions), mean `H_Grassberger` declines with rating from `2.513` bits (`<1200`) to `1.834` bits (`2100+`; cluster Spearman $r = -0.273$, 95% CI `[-0.432, -0.087]`). On 16 high-$N$ positions, plug-in MLE bias increases by `+0.498` bits from $N=20$ to $N=500$, while Grassberger stabilizes by $N=50\text{–}100$. Blitz (`3.1364` bits) and Rapid (`3.1494` bits) stay closely aligned, and cross-month means span `3.1350–3.1444` bits across `2016–2026` plus non-holiday `2023-05` (`3.1408` bits).
+3. **Equal-Sample ($N$) Rating Gradient & Stress Tests (`Code/round2_equal_n_fen.py`, `Code/stress_tests_entropy.py`):**
+   Under equal-sample ($N = 100$) without-replacement subsampling (`79` surviving exact positions), mean `H_Grassberger` declines with rating from `2.513` bits (`<1200`) to `1.834` bits (`2100+`; cluster Spearman $r = -0.273$, 95% CI `[-0.432, -0.087]`). On 16 high-$N$ positions, plug-in MLE bias increases by `+0.498` bits from $N=20$ to $N=500$, while Grassberger stabilizes by $N=50\text{–}100$. Blitz (`3.1364` bits) and Rapid (`3.1494` bits) stay closely aligned, and cross-month means span `3.1350–3.1444` bits across `2016–2026` plus non-holiday `2023-05` (`3.1408` bits).
 
    ![Equal-N Rating Gradient](Results/figures/fig7_equal_n_rating_gradient.png)
 
 4. **Stockfish Multi-PV & `[%eval]` Baselines (`Code/round2_equal_n_fen.py`, `Code/round2_split_sample_and_stats.py`, `Code/stockfish_and_external_checks.py`):**
-   Across `155` recurring exact positions (FENs) present in all five rating brackets (`775` rows, mean Stockfish Cloud Eval depth `52.1`), human normalized entropy correlates negatively with Stockfish's top-two move gap $\Delta_{12}$ (equal-$N=100$ cluster Spearman $r = -0.273$, 95% CI `[-0.432, -0.087]`; linear mixed-model `gap × rating` $p = 8.35 \times 10^{-6}$). Split-sample and leave-one-month-out opening-popularity controls attenuate `gap × rating` (random-split median $p = 0.146$; leave-one-month-out residual $p = 0.0001$), consistent with opening popularity accounting for most of the interaction. In `2023-01` embedded `[%eval]` games (`4,403` games, `249,204` plies), mean centipawn loss falls monotonically from `103.0 cp` (`<1200`) to `46.7 cp` (`2100+`).
+   Across `155` recurring exact positions (FENs) present in all five rating brackets (`775` rows, mean Stockfish Cloud Eval depth `52.1`), human normalized entropy correlates negatively with Stockfish's top-two move gap $\Delta_{12}$ (equal-sample $N=100$ cluster Spearman $r = -0.273$, 95% CI `[-0.432, -0.087]`; linear mixed-model `gap × rating` $p = 8.35 \times 10^{-6}$). Split-sample and leave-one-month-out opening-popularity controls attenuate `gap × rating` (random-split median $p = 0.146$; leave-one-month-out residual $p = 0.0001$), consistent with opening popularity accounting for most of the interaction. In `2023-01` embedded `[%eval]` games (`4,403` games, `249,204` plies), mean centipawn loss falls monotonically from `103.0 cp` (`<1200`) to `46.7 cp` (`2100+`).
 
    ![Stockfish Baselines](Results/figures/fig6_stockfish_entropy.png)
 
