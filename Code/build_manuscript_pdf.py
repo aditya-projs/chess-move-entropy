@@ -173,6 +173,10 @@ def _build_css() -> str:
     li {
         margin-bottom: 3pt;
     }
+    a {
+        color: #111111;
+        text-decoration: underline;
+    }
     """
 
 
@@ -207,16 +211,14 @@ def main() -> None:
     content_rect = fitz.Rect(52, 54, 560, 736)
     archive = fitz.Archive(str(fig_dir))
     story = fitz.Story(html=full_html, user_css=css, archive=archive)
-    writer = fitz.DocumentWriter(str(OUT_PDF))
+
     def _story_rectfn(rect_num: int, filled: bool):
         mediabox = fitz.Rect(0, 0, 612, 792)
         return mediabox, content_rect, None
 
-    story.write(writer, rectfn=_story_rectfn)
-    writer.close()
+    pdf_doc = story.write_with_links(_story_rectfn)
 
     # Add subtle page numbers via PyMuPDF
-    pdf_doc = fitz.open(str(OUT_PDF))
     total_pages = len(pdf_doc)
     for i, page in enumerate(pdf_doc):
         page.insert_text(

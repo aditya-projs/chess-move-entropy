@@ -1,0 +1,14 @@
+{
+  "manuscript_markdown": "Notes/manuscript.md",
+  "output_pdf": "Results/manuscript.pdf",
+  "page_count": 14,
+  "pdf_size_mb": 2.05,
+  "ai_authorship_disclosed": true,
+  "stockfish_used": true,
+  "stockfish_sources": [
+    "Lichess Stockfish Cloud Eval API (multiPv=5, 155 recurring FENs, 79 surviving at N>=100, mean depth 52.1 plies)",
+    "Embedded Stockfish [%eval] PGN annotations in independent 2023-01 archive (4,403 games, 249,204 plies)"
+  ],
+  "unique_data_mb": 160.0,
+  "cumulative_downloaded_mb": 420.0
+}
