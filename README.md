@@ -18,7 +18,6 @@ A reproducible Python pipeline measuring how the discrete Shannon entropy (in bi
 - `Code/round2_split_sample_and_stats.py` — Split-sample and leave-one-month-out opening-popularity controls, plus paired estimator differences.
 - `Code/round2_microdata_checks.py` — Late-ply sensitivity, board-feature decomposition, permutation-tested mutual information, pre/post-move evaluation, month-level CIs, and sampling checks.
 - `Code/make_figures.py` — Generates diagnostic and empirical figures (200 dpi).
-- `Code/build_manuscript_pdf.py` — Compiles the local manuscript PDF (not tracked in this repository).
 - `Code/tests/test_entropy.py` — `pytest` unit and regression suite (12 tests).
 
 ## Key Findings
