@@ -1,4 +1,4 @@
-"""Stage C: Synthetic validation of Shannon entropy estimators against known distributions."""
+"""Synthetic validation of Shannon entropy estimators against known distributions."""
 
 from __future__ import annotations
 
@@ -179,11 +179,11 @@ def main() -> None:
     axes[1, 0].set_ylabel("RMSE [bits]", fontsize=8.5)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=True, fontsize=8.5, bbox_to_anchor=(0.5, 0.995))
-    fig.suptitle("Stage C Validation: Finite-Sample Bias and RMSE on Known Synthetic Distributions", y=1.03, fontsize=11, fontweight="bold")
+    fig.suptitle("Synthetic Validation: Finite-Sample Bias and RMSE on Known Distributions", y=1.03, fontsize=11, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(FIG_DIR / "fig1_stage_c_validation.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print("Stage C validation complete. Saved CSV, JSON, and fig1_stage_c_validation.png")
+    print("Synthetic validation complete. Saved CSV, JSON, and fig1_stage_c_validation.png")
 
 
 if __name__ == "__main__":

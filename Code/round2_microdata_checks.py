@@ -1,14 +1,15 @@
-"""Round 2 Microdata Stream (160.0 MB total; cumulative project = 420.0 MB < 500 MB):
-Streams 20 MB each from the 5 primary months (2016-06, 2019-03, 2021-09, 2024-05, 2026-10),
-40 MB from 2023-01 (prefix + non-prefix), and 20 MB from non-holiday 2023-05.
+"""Microdata analysis of sampled monthly Lichess archives.
+
+Streams opening windows from the five primary months (2016-06, 2019-03, 2021-09, 2024-05, 2026-10),
+two consecutive samples from 2023-01, and a non-holiday sample from 2023-05.
 
 Computes:
-- Req 2: Per-month FEN move vectors (leave-one-month-out popularity) + split-sample sets.
-- Req 3: Late-ply rating slopes under (a) no clock filter, (b) games reaching ply >= 80, (c) game-length matching.
-- Req 4: Equal-N within-descriptor conditional entropy check + B=2,000 MI permutation test + empirical bracket mean Elos.
-- Req 5: 2023-01 [%eval] pre-move vs post-move eval comparison + common-ply reweighting.
-- Req 6: Month-level cluster-bootstrap CIs across months & paired estimator differences.
-- Req 7: 2016-06 first-50-minutes restriction & non-holiday 2023-05 vs 2023-01-01 comparison.
+- Per-month exact-position move vectors for leave-one-month-out popularity and split-sample controls.
+- Late-ply rating slopes under (a) no clock filter, (b) games reaching ply >= 80, and (c) game-length matching.
+- Equal-N within-descriptor conditional entropy, B=2,000 mutual-information permutations, and bracket mean ratings.
+- 2023-01 [%eval] pre-move vs post-move eval comparison and common-ply reweighting.
+- Month-level cluster-bootstrap CIs and paired estimator differences.
+- 2016-06 first-50-minutes restriction and non-holiday 2023-05 vs 2023-01-01 comparison.
 """
 
 from __future__ import annotations
@@ -501,7 +502,7 @@ def main() -> None:
         },
     }
     (DATA_DIR / "round2_req7_sampling_summary.json").write_text(json.dumps(req7_out, indent=2), encoding="utf-8")
-    print("Round 2 microdata checks complete:", json.dumps(req7_out, indent=2))
+    print("Microdata checks complete:", json.dumps(req7_out, indent=2))
 
 
 if __name__ == "__main__":

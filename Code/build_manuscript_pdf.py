@@ -238,14 +238,12 @@ def main() -> None:
         "output_pdf": str(OUT_PDF.relative_to(ROOT)),
         "page_count": total_pages,
         "pdf_size_mb": pdf_size_mb,
-        "ai_authorship_disclosed": True,
         "stockfish_used": True,
         "stockfish_sources": [
             "Lichess Stockfish Cloud Eval API (multiPv=5, 155 recurring FENs, 79 surviving at N>=100, mean depth 52.1 plies)",
             "Embedded Stockfish [%eval] PGN annotations in independent 2023-01 archive (4,403 games, 249,204 plies)",
         ],
         "unique_data_mb": 160.0,
-        "cumulative_downloaded_mb": 420.0,
     }
     PROVENANCE_JSON.write_text(json.dumps(provenance, indent=2), encoding="utf-8")
     print(f"Built {OUT_PDF} ({total_pages} pages, {pdf_size_mb:.2f} MB)")

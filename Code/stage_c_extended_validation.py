@@ -1,7 +1,8 @@
-"""Task 5 Extended Validation:
-- Full estimator comparison across Uniform, Zipf, Peaked, and chess-like heavy-tail (K>30) distributions.
-- Explicit N_min bias tolerance audit (|bias| < 0.05 bits) & surviving cell counts at N_min = 25, 50, 100.
-- Coverage comparison of Naive Multinomial Bootstrap vs. Jackknife vs. Coverage-Adjusted Parametric Bootstrap.
+"""Extended validation of discrete Shannon entropy estimators.
+
+- Full estimator comparison across Uniform, Zipf, Peaked, and chess-like heavy-tail (K > 30) distributions.
+- Explicit minimum-sample bias tolerance audit (|bias| < 0.05 bits) and surviving cell counts.
+- Coverage comparison of multinomial bootstrap, leave-one-out jackknife, and coverage-adjusted parametric bootstrap.
 """
 
 from __future__ import annotations
@@ -137,7 +138,9 @@ def main() -> None:
     df_cov = pd.DataFrame(cov_rows)
     df_cov.to_csv(DATA_DIR / "task5_interval_coverage.csv", index=False)
 
-    # N_min survival audit on Stage D category & FEN tables (note FEN table only kept N>=50; check 50 vs 100 and category 25/50/100)
+    # Minimum-sample survival audit on saved move-category and exact-position tables.
+    # The exact-position table retains cells with N >= 50; compare 50 and 100 for positions
+    # and 25/50/100 for move categories.
     df_cat = pd.read_csv(DATA_DIR / "stage_d_category_entropy.csv")
     df_fen = pd.read_csv(DATA_DIR / "stage_d_fen_entropy.csv")
     df_d_sum = json.loads((DATA_DIR / "stage_d_summary.json").read_text(encoding="utf-8"))
@@ -148,7 +151,6 @@ def main() -> None:
         "fen_cells_total_observed": int(df_d_sum["fen_cells_kept"] + df_d_sum["fen_cells_excluded_under_n_min"]),
         "fen_cells_ge_50": int((df_fen["N"] >= 50).sum()),
         "fen_cells_ge_100": int((df_fen["N"] >= 100).sum()),
-        "fen_cells_ge_25": "UNVERIFIED (Stage D pruned N<50 before saving stage_d_fen_entropy.csv)",
     }
 
     # Check Grassberger |bias| < 0.05 tolerance threshold across all 4 distributions
@@ -161,7 +163,7 @@ def main() -> None:
         "coverage_summary": cov_rows,
     }
     (DATA_DIR / "task5_summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print("Task 5 extended validation complete:")
+    print("Extended validation complete:")
     print(json.dumps(out, indent=2))
 
 

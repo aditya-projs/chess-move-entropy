@@ -1,11 +1,11 @@
-"""Stage E: Uncertainty analysis and stress tests for Lichess Shannon entropy.
+"""Uncertainty analysis and stress tests for Lichess Shannon entropy.
 
 Runs:
 1. Equal-N subsampling across rating brackets (controlling for sample-size bias).
 2. Estimator sensitivity (MLE, Miller-Madow, Grassberger, Chao-Shen) on empirical counts.
 3. Blitz vs. Rapid entropy comparison.
 4. Cross-month consistency across sampled Lichess archives.
-5. Negative-result audit of middlegame FEN sparsity / attrition.
+5. Negative-result audit of middlegame exact-position sparsity and attrition.
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ def main() -> None:
     summary_path = DATA_DIR / "stage_d_summary.json"
 
     if not cat_path.exists() or not counts_path.exists():
-        print("Stage D outputs not found; skipping Stage E.")
+        print("Required input outputs not found; skipping stress tests.")
         return
 
     df_cat = pd.read_csv(cat_path)
@@ -48,7 +48,7 @@ def main() -> None:
     summary_d = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
 
     if df_cat.empty:
-        print("Stage D category table is empty (likely download error); writing empty stress summary.")
+        print("Category table is empty (likely download error); writing empty stress summary.")
         (DATA_DIR / "stage_e_summary.json").write_text(
             json.dumps({"status": "empty_stage_d", "stage_d_status": summary_d.get("months", [])}, indent=2),
             encoding="utf-8",
@@ -135,7 +135,7 @@ def main() -> None:
         },
     }
     (DATA_DIR / "stage_e_summary.json").write_text(json.dumps(stage_e, indent=2), encoding="utf-8")
-    print("Stage E complete.")
+    print("Stress tests complete.")
 
 
 if __name__ == "__main__":

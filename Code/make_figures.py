@@ -23,11 +23,11 @@ def make_pipeline_diagram() -> None:
     ax.axis("off")
 
     boxes = [
-        (0.25, 1.0, 1.85, 1.2, "1. Multi-Month\nLichess Stream", "Bounded zstd stream\n(7 months, <500 MB)"),
-        (2.40, 1.0, 1.80, 1.2, "2. Filtering &\nClock Guard", "Rapid & Blitz only\nclk >= 30s, ply <= 80"),
-        (4.50, 1.0, 1.85, 1.2, "3. Bias-Corrected\nEstimators", "Grassberger (primary)\nJackknife & GT CIs"),
-        (6.65, 1.0, 1.65, 1.2, "4. Equal-N & Pos.\nControls", "Subsample N=100\nWithin-descriptor"),
-        (8.60, 1.0, 1.65, 1.2, "5. Mixed Models\n& Stockfish", "Split-sample & LMM\nCloud Eval & [%eval]"),
+        (0.25, 1.0, 1.85, 1.2, "1. Lichess Game\nSamples", "Seven monthly windows\n(2016-2026)"),
+        (2.40, 1.0, 1.80, 1.2, "2. Filtering &\nClock Guard", "Rapid & Blitz only\n30 s clock; ply <= 80"),
+        (4.50, 1.0, 1.85, 1.2, "3. Bias-Corrected\nEstimators", "Grassberger (primary)\nJackknife & bootstrap CIs"),
+        (6.65, 1.0, 1.65, 1.2, "4. Equal-Sample &\nPosition Controls", "Subsample N = 100\nBoard features"),
+        (8.60, 1.0, 1.65, 1.2, "5. Statistics &\nEngine Check", "Mixed models\nStockfish evaluation"),
     ]
     for x, y, w, h, title, sub in boxes:
         rect = patches.FancyBboxPatch(
@@ -49,7 +49,7 @@ def make_pipeline_diagram() -> None:
         y = 1.6
         ax.annotate("", xy=(x2, y), xytext=(x1, y), arrowprops=dict(arrowstyle="->", lw=1.5, color="black"))
 
-    ax.text(5.25, 2.78, "Pipeline Overview: Move-Type Diversity, Descriptor Decomposition, and Engine Clarity", ha="center", va="center", fontsize=10.2, fontweight="bold", color="black")
+    ax.text(5.25, 2.78, "Pipeline Overview: Move-Type Diversity, Board-Feature Decomposition, and Engine Clarity", ha="center", va="center", fontsize=10.2, fontweight="bold", color="black")
     ax.text(5.25, 0.35, "Note: Shannon entropy H (bits) is strictly distinct from thermodynamic entropy $S = k_B \\ln(\\Omega)$ (J/K).", ha="center", va="center", fontsize=8.2, style="italic", color="#222222")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig0_pipeline_diagram.png", dpi=200, bbox_inches="tight")
@@ -188,7 +188,7 @@ def make_stage_d_e_figures() -> None:
         fig.savefig(FIG_DIR / "fig6_stockfish_entropy.png", dpi=200, bbox_inches="tight")
         plt.close(fig)
 
-    # Figure 7 (Task 3c): Game-level cluster bootstrap for Early (1-25) & Late (51-80) plies
+    # Figure 7: Game-level cluster bootstrap for Early (1-25) and Late (51-80) plies
     boot_path = DATA_DIR / "task3_game_cluster_bootstrap.csv"
     if boot_path.exists():
         df_b = pd.read_csv(boot_path)
@@ -332,7 +332,7 @@ def main() -> None:
     make_pipeline_diagram()
     make_worked_example_figure()
     make_stage_d_e_figures()
-    print("Round 2 figures generated at 200 dpi in", FIG_DIR)
+    print("Figures generated at 200 dpi in", FIG_DIR)
 
 
 if __name__ == "__main__":

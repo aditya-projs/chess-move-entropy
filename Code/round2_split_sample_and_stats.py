@@ -1,13 +1,15 @@
-"""Round 2 — Requirements 2 & 6:
-1. Split-sample opening-theory control:
-   - Random 50/50 splits (without replacement from task4_fen_move_vectors.json, repeated 50 times):
-     popularity (human_top1_share, sf_is_human_top1) estimated on Set A,
-     entropy (H_norm, H_raw, perplexity) estimated on Set B (at equal N_B=50 or N_B=100 where available),
-     then fit random-intercept LMM per split and pool estimates across splits.
-   - Leave-one-month-out popularity (using round2_req2_fen_month_moves.json if present):
-     for each held-out month m, estimate popularity from the other 5 months and entropy on month m.
-2. Paired estimator differences (Grassberger - MLE, Miller-Madow - MLE, Chao-Shen - Grassberger)
-   across the 160 empirical cells with bootstrap 95% CIs (Requirement 6).
+"""Split-sample opening-popularity controls and paired estimator differences.
+
+1. Split-sample opening-popularity control:
+   - Random 50/50 splits without replacement from task4_fen_move_vectors.json:
+     popularity (human_top1_share, sf_is_human_top1) is measured on Set A, while
+     entropy (H_norm, H_raw, perplexity) is measured on Set B at equal N_B=50 or
+     N_B=100 where available; a random-intercept LMM is fit per split and pooled.
+   - Leave-one-month-out popularity (using round2_req2_fen_month_moves.json):
+     for each held-out month, popularity is estimated from the other five months
+     and entropy from the held-out month.
+2. Paired estimator differences (Grassberger - MLE, Miller-Madow - MLE,
+   Chao-Shen - Grassberger) across the 160 empirical cells with bootstrap 95% CIs.
 """
 
 from __future__ import annotations

@@ -1,12 +1,11 @@
 """Stockfish evaluation analysis and out-of-archive independent verification.
 
-1. Queries Lichess Stockfish Cloud Eval API (multiPv=5) on recurring exact-FEN
-   positions present across all 5 rating brackets (N >= 50 per bracket) in
+1. Queries the Lichess Stockfish Cloud Eval API (multiPv=5) on recurring exact-position
+   FENs present across all five rating brackets (N >= 50 per bracket) in
    Data/stage_d_fen_entropy.csv, normalizing centipawns to the side to move.
-2. Streams an independent 6th validation month (2023-01, 20.0 MB compressed;
-   cumulative project download = 120.0 MB < 500 MB) to:
+2. Streams an independent validation month (2023-01) to:
    (a) check out-of-sample cross-month category entropy consistency beyond the
-       5 primary archives, and
+       five primary archives, and
    (b) parse embedded Stockfish [%eval ...] PGN annotations from computer-analyzed
        Lichess games to measure entropy across Stockfish evaluation regimes
        (|eval| <= 1.0 pawns vs. |eval| > 1.0 pawns) and rating brackets.
@@ -340,7 +339,7 @@ def main() -> None:
     print("Running independent 6th-month (2023-01) stream & embedded PGN [%eval] analysis...")
     indep = run_independent_month_and_pgn_eval()
 
-    # Verify cumulative total downloaded across Stage D (100 MB) + independent check (20 MB) < 500 MB
+    # Verify cumulative downloaded bytes stay under the cap
     stage_d_sum = json.loads((DATA_DIR / "stage_d_summary.json").read_text(encoding="utf-8"))
     total_all_bytes = int(stage_d_sum["total_downloaded_bytes"]) + int(indep["downloaded_bytes"])
     assert total_all_bytes < 500 * 1024 * 1024, f"Exceeded 500 MB cumulative cap: {total_all_bytes}"

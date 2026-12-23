@@ -1,13 +1,12 @@
-"""Re-stream bounded Lichess chunks (140.0 MB total; cumulative project = 260.0 MB < 500 MB)
-to compute game-level and position-controlled microdata statistics required by Tasks 1-7:
+"""Re-stream bounded Lichess archive chunks to compute game-level and position-controlled microdata statistics:
 
-- Task 1(b,c,d): Position-controlled diversity H(C | D, ply_bin, r), within/between decomposition,
-                 and mutual information I(category; rating | ply_bin) with game-level permutation test.
-- Task 2 & 7:    2023-01 [%eval] ply-stratified and reweighted analysis, plus explicit check/capture breakdown.
-- Task 3(c):     Game-level cluster bootstrap (resampling games, not moves) for rating gradients.
-- Task 4(c):     Full move-count vectors for recurring opening FENs (top human move & consensus rate).
-- Task 6(a-f):   Month-by-month diagnostics (2019-03 42k check, mover vs average/opponent rating,
-                 rating-pool drift, non-prefix 2023-01 slice [20-40 MB], and clock <30s audit).
+- Position-controlled move-category diversity H(C | D, ply_bin, r), within/between decomposition,
+  and mutual information I(category; rating | ply_bin) with a game-level permutation test.
+- 2023-01 [%eval] ply-stratified and reweighted analysis, plus check/capture breakdown.
+- Game-level cluster bootstrap (resampling games, not moves) for rating gradients.
+- Full move-count vectors for recurring opening positions (top human move and consensus rate).
+- Month-by-month diagnostics, including mover vs. average/opponent rating, rating-pool drift,
+  non-prefix slice checks, and clock-filter audits.
 """
 
 from __future__ import annotations

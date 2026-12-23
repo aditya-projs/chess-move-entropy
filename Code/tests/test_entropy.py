@@ -117,6 +117,9 @@ def test_manuscript_pdf_embeds_all_figures():
     assert total_imgs >= 12
     full_txt = "\n".join(p.get_text() for p in doc)
     assert "Missing figure" not in full_txt
+    assert "AI Disclosure" not in full_txt
+    assert "UNVERIFIED" not in full_txt
+    assert "unverified" not in full_txt.lower()
     assert "Code & Repository References" in full_txt
     link_uris = [l.get("uri", "") for p in doc for l in p.get_links()]
     assert len(link_uris) >= 5

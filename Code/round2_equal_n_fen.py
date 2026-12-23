@@ -1,10 +1,10 @@
-"""Round 2 — Requirement 1:
-Equal-N subsampling WITHOUT replacement (N=100 and N=50 sensitivity) per exact-FEN x rating cell
-using saved Data/task4_fen_move_vectors.json (zero network downloads).
-Redoes:
-- Surviving position counts at N>=100 (and N>=50) across all 5 brackets
-- H vs N curve per rating bracket (demonstrating finite-sample negative bias in raw/MLE vs Grassberger)
-- Cluster-bootstrapped Spearman & Random-Intercept LMMs on equal-N subsampled H_norm, H_raw, and 2^H
+"""Equal-N subsampling without replacement (N=100; N=50 sensitivity) per exact-position x rating cell,
+using saved Data/task4_fen_move_vectors.json.
+
+Computes:
+- Surviving position counts at N >= 100 and N >= 50 across all five rating brackets.
+- H vs N curves per rating bracket, showing finite-sample bias in plug-in MLE vs Grassberger.
+- Cluster-bootstrapped Spearman correlations and random-intercept LMMs on equal-N H_norm, H_raw, and 2^H.
 """
 
 from __future__ import annotations

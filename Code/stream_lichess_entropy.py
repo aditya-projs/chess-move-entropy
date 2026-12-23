@@ -1,11 +1,11 @@
-"""Stage D: Bounded multi-month Lichess PGN.zst streaming and Shannon entropy analysis.
+"""Bounded multi-month Lichess PGN.zst streaming and Shannon entropy analysis.
 
-Downloads bounded compressed byte budgets from several distinct Lichess monthly
-standard-rated archives (< 500 MB cumulative across all months), decompresses on
-the fly via zstandard without ever unpacking a full month to disk, filters to
-rated Rapid and Blitz games, excludes plies with < 30s remaining clock, and
-computes bias-corrected Shannon entropy (Grassberger primary, MLE/Miller-Madow/
-Chao-Shen comparisons) while excluding under-sampled cells (N < N_min).
+Downloads bounded compressed prefixes from several distinct Lichess monthly
+standard-rated archives, decompresses on the fly via zstandard without
+unpacking a full month to disk, filters to rated Rapid and Blitz games,
+excludes plies with < 30s remaining clock, and computes bias-corrected Shannon
+entropy (Grassberger primary; MLE, Miller-Madow, and Chao-Shen comparisons)
+while excluding under-sampled cells (N < N_min).
 """
 
 from __future__ import annotations
@@ -329,7 +329,7 @@ def main() -> None:
     df_fen = pd.DataFrame(fen_rows)
     df_fen.to_csv(DATA_DIR / "stage_d_fen_entropy.csv", index=False)
 
-    # Save raw counts for Stage E equal-N subsampling & estimator stress tests
+    # Save raw counts for equal-N subsampling and estimator stress tests
     serializable_cat = {
         f"{tc}|{br}|{pb}": dict(cnt)
         for (tc, br, pb), cnt in cat_counts.items()
@@ -358,7 +358,7 @@ def main() -> None:
         ),
     }
     (DATA_DIR / "stage_d_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print("Stage D complete. Summary:", json.dumps(summary, indent=2))
+    print("Streaming analysis complete. Summary:", json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
