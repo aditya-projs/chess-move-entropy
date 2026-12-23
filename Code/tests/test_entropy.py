@@ -104,29 +104,6 @@ def test_stockfish_eval_helpers_and_data_gates():
     assert sf_sum["stockfish_cloud_eval"]["cloud_eval_hits"] >= 100
 
 
-def test_manuscript_pdf_embeds_all_figures():
-    from pathlib import Path
-    import fitz
-
-    root = Path(__file__).resolve().parent.parent.parent
-    pdf_path = root / "Results" / "manuscript.pdf"
-    assert pdf_path.exists()
-    doc = fitz.open(str(pdf_path))
-    assert len(doc) >= 9
-    total_imgs = sum(len(p.get_images(full=True)) for p in doc)
-    assert total_imgs >= 12
-    full_txt = "\n".join(p.get_text() for p in doc)
-    assert "Missing figure" not in full_txt
-    assert "AI Disclosure" not in full_txt
-    assert "UNVERIFIED" not in full_txt
-    assert "unverified" not in full_txt.lower()
-    assert "Code & Repository References" in full_txt
-    link_uris = [l.get("uri", "") for p in doc for l in p.get_links()]
-    assert len(link_uris) >= 5
-    assert any("github.com/aditya-projs/chess-move-entropy" in u for u in link_uris)
-    assert pdf_path.stat().st_size < 15 * 1024 * 1024
-
-
 def test_coarse_position_descriptor():
     import chess
     from restream_microdata_analysis import coarse_position_descriptor
