@@ -142,3 +142,94 @@ def bootstrap_entropy_ci(
     lo = float(np.quantile(vals, alpha / 2.0))
     hi = float(np.quantile(vals, 1.0 - alpha / 2.0))
     return point, lo, hi
+
+
+def coverage_adjusted_bootstrap_ci(
+    counts: Iterable[int | float],
+    estimator: str = "grassberger",
+    n_boot: int = 400,
+    alpha: float = 0.05,
+    rng: np.random.Generator | None = None,
+) -> Tuple[float, float, float]:
+    """Good-Turing + Chao1 unseen-bin completed parametric bootstrap (1 - alpha) CI.
+
+    Addresses small-N under-coverage of naive multinomial bootstrap by estimating
+    unseen probability mass p0 = f1 / N and unseen bin count f0 via bias-corrected Chao1.
+    """
+    nz, N = _clean_counts(counts)
+    if N == 0:
+        return float("nan"), float("nan"), float("nan")
+    est_fn = {
+        "mle": entropy_mle,
+        "miller_madow": entropy_miller_madow,
+        "grassberger": entropy_grassberger,
+        "chao_shen": entropy_chao_shen,
+    }[estimator]
+    point = est_fn(nz)
+    if N <= 2 or len(nz) <= 1:
+        return point, point, point
+    if rng is None:
+        rng = np.random.default_rng(42)
+
+    f1 = int(np.sum(nz == 1))
+    f2 = int(np.sum(nz == 2))
+    if f1 == N:
+        f1_adj = N - 1
+    else:
+        f1_adj = f1
+    C_hat = max(1.0 / float(N), 1.0 - f1_adj / float(N))
+    p0 = 1.0 - C_hat
+    f0_hat = int(math.ceil((f1 * max(0, f1 - 1)) / (2.0 * (f2 + 1)))) if f1 > 1 else (1 if f1 == 1 else 0)
+
+    p_obs = C_hat * (nz / float(N))
+    if f0_hat > 0 and p0 > 0:
+        p_unseen = np.full(f0_hat, p0 / float(f0_hat), dtype=np.float64)
+        probs = np.concatenate([p_obs, p_unseen])
+    else:
+        probs = nz / float(N)
+    probs = probs / probs.sum()
+
+    draws = rng.multinomial(N, probs, size=n_boot)
+    vals = np.fromiter((est_fn(row) for row in draws), dtype=np.float64, count=n_boot)
+    # Center around the point estimate to preserve estimator bias correction while capturing tail variance
+    centered_lo = point - float(np.quantile(vals - np.mean(vals), 1.0 - alpha / 2.0))
+    centered_hi = point - float(np.quantile(vals - np.mean(vals), alpha / 2.0))
+    return point, max(0.0, centered_lo), max(0.0, centered_hi)
+
+
+def jackknife_entropy_ci(
+    counts: Iterable[int | float],
+    estimator: str = "grassberger",
+    alpha: float = 0.05,
+) -> Tuple[float, float, float]:
+    """Leave-one-observation-out jackknife estimate and normal-approx (1 - alpha) CI."""
+    from scipy.stats import norm
+
+    nz, N = _clean_counts(counts)
+    if N == 0:
+        return float("nan"), float("nan"), float("nan")
+    est_fn = {
+        "mle": entropy_mle,
+        "miller_madow": entropy_miller_madow,
+        "grassberger": entropy_grassberger,
+        "chao_shen": entropy_chao_shen,
+    }[estimator]
+    point = est_fn(nz)
+    if N <= 2 or len(nz) <= 1:
+        return point, point, point
+
+    # Each distinct bin count c_i occurs in c_i identical leave-one-out vectors
+    loo_vals = []
+    weights = []
+    for i in range(len(nz)):
+        mod = nz.copy()
+        mod[i] -= 1
+        loo_vals.append(est_fn(mod))
+        weights.append(int(nz[i]))
+    loo_arr = np.asarray(loo_vals, dtype=np.float64)
+    w_arr = np.asarray(weights, dtype=np.float64)
+    loo_mean = float(np.sum(w_arr * loo_arr) / float(N))
+    var_jack = ((N - 1.0) / float(N)) * float(np.sum(w_arr * (loo_arr - loo_mean) ** 2))
+    se_jack = math.sqrt(max(0.0, var_jack))
+    z = float(norm.ppf(1.0 - alpha / 2.0))
+    return point, max(0.0, point - z * se_jack), point + z * se_jack

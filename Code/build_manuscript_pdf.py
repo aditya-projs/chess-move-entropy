@@ -56,6 +56,12 @@ def _latex_to_html_math(expr: str) -> str:
         (r"\dots", "..."),
         (r"\Omega", "&Omega;"),
         (r"\gamma", "&gamma;"),
+        (r"\beta", "&beta;"),
+        (r"\alpha", "&alpha;"),
+        (r"\sigma", "&sigma;"),
+        (r"\%", "%"),
+        (r"\{", "{"),
+        (r"\}", "}"),
         (r"\times", "&times;"),
         (r"\Delta", "&Delta;"),
         (r"\tilde{H}", "<i>H&#771;</i>"),
@@ -66,8 +72,8 @@ def _latex_to_html_math(expr: str) -> str:
     for old, new in replacements:
         s = s.replace(old, new)
     s = re.sub(r"\\text\{([^}]+)\}", r"\1", s)
-    s = re.sub(r"([A-Za-z0-9])_\{([^}]+)\}", r"\1<sub>\2</sub>", s)
-    s = re.sub(r"([A-Za-z0-9])_([A-Za-z0-9])", r"\1<sub>\2</sub>", s)
+    s = re.sub(r"([A-Za-z0-9;&])_\{([^}]+)\}", r"\1<sub>\2</sub>", s)
+    s = re.sub(r"([A-Za-z0-9;&])_([A-Za-z0-9])", r"\1<sub>\2</sub>", s)
     s = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", s)
     s = re.sub(r"\^([A-Za-z0-9])", r"<sup>\1</sup>", s)
     return s
@@ -220,24 +226,27 @@ def main() -> None:
             color=(0.25, 0.25, 0.25),
         )
     tmp_out = OUT_PDF.with_suffix(".tmp.pdf")
-    pdf_doc.save(str(tmp_out))
+    pdf_doc.save(str(tmp_out), garbage=4, deflate=True)
     pdf_doc.close()
     tmp_out.replace(OUT_PDF)
+    pdf_size_mb = round(OUT_PDF.stat().st_size / (1024 * 1024), 2)
 
     provenance = {
         "manuscript_markdown": str(MANUSCRIPT_MD.relative_to(ROOT)),
         "output_pdf": str(OUT_PDF.relative_to(ROOT)),
         "page_count": total_pages,
+        "pdf_size_mb": pdf_size_mb,
         "ai_authorship_disclosed": True,
         "stockfish_used": True,
         "stockfish_sources": [
-            "Lichess Stockfish Cloud Eval API (multiPv=5, 155 recurring FENs, mean depth 52.1 plies)",
+            "Lichess Stockfish Cloud Eval API (multiPv=5, 155 recurring FENs, 79 surviving at N>=100, mean depth 52.1 plies)",
             "Embedded Stockfish [%eval] PGN annotations in independent 2023-01 archive (4,403 games, 249,204 plies)",
         ],
-        "cumulative_downloaded_mb": 120.0,
+        "unique_data_mb": 160.0,
+        "cumulative_downloaded_mb": 420.0,
     }
     PROVENANCE_JSON.write_text(json.dumps(provenance, indent=2), encoding="utf-8")
-    print(f"Built {OUT_PDF} ({total_pages} pages)")
+    print(f"Built {OUT_PDF} ({total_pages} pages, {pdf_size_mb:.2f} MB)")
 
 
 if __name__ == "__main__":
