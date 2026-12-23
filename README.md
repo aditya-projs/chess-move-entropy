@@ -33,7 +33,7 @@ A reproducible Python pipeline measuring how the discrete Shannon entropy (in bi
    ![Entropy vs Ply](Results/figures/fig3_entropy_vs_ply.png)
 
 3. **Equal-Sample ($N$) Rating Gradient & Stress Tests (`Code/round2_equal_n_fen.py`, `Code/stress_tests_entropy.py`):**
-   Under equal-sample ($N = 100$) without-replacement subsampling (`79` surviving exact positions), mean `H_Grassberger` declines with rating from `2.513` bits (`<1200`) to `1.834` bits (`2100+`; cluster Spearman $r = -0.273$, 95% CI `[-0.432, -0.087]`). On 16 high-$N$ positions, plug-in MLE bias increases by `+0.498` bits from $N=20$ to $N=500$, while Grassberger stabilizes by $N=50\text{–}100$. Blitz (`3.1364` bits) and Rapid (`3.1494` bits) stay closely aligned, and cross-month means span `3.1350–3.1444` bits across `2016–2026` plus non-holiday `2023-05` (`3.1408` bits).
+   Under equal-sample ($N = 100$) without-replacement subsampling (`79` surviving exact positions), mean `H_Grassberger` declines with rating from `2.513` bits (`<1200`) to `1.834` bits (`2100+`; cluster Spearman $r = -0.273$, 95% CI `[-0.432, -0.087]`). On 16 high-count ($N$) positions, plug-in MLE bias increases by `+0.498` bits from $N=20$ to $N=500$, while Grassberger stabilizes by $N=50\text{–}100$. Blitz (`3.1364` bits) and Rapid (`3.1494` bits) stay closely aligned, and cross-month means span `3.1350–3.1444` bits across `2016–2026` plus non-holiday `2023-05` (`3.1408` bits).
 
    ![Equal-N Rating Gradient](Results/figures/fig7_equal_n_rating_gradient.png)
 
