@@ -2,7 +2,7 @@
   "manuscript_markdown": "Notes/manuscript.md",
   "output_pdf": "Results/manuscript.pdf",
   "page_count": 14,
-  "pdf_size_mb": 2.06,
+  "pdf_size_mb": 2.05,
   "stockfish_used": true,
   "stockfish_sources": [
     "Lichess Stockfish Cloud Eval API (multiPv=5, 155 recurring FENs, 79 surviving at N>=100, mean depth 52.1 plies)",
