@@ -1,4 +1,4 @@
-# Chess Move-Choice Shannon Entropy
+# Decomposing Shannon Entropy in Human Chess: Rating Gradients, Board-State Heterogeneity, and Engine Clarity
 
 A reproducible Python pipeline measuring how the discrete Shannon entropy (in bits) of human chess move choices varies with move number (ply), player rating bracket, time control, and Stockfish engine best-move clarity across bounded multi-month Lichess archives.
 
